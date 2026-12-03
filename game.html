@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sảnh Tài Xỉu</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif;user-select:none}
+body{background:#090d16;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:4px;overflow-x:hidden}
+.box{position:relative;width:100%;max-width:400px;background:#14532d;border:3px solid #f1c40f;border-radius:14px;padding:8px;text-align:center}
+.boom{animation:shk .4s infinite;box-shadow:0 0 30px #facc15}
+@keyframes shk{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}75%{transform:translate(3px,-2px)}}
+.drg{display:none;position:absolute;font-size:34px;z-index:20;pointer-events:none;filter:drop-shadow(0 0 8px #fde047)}
+.fly{display:block;animation:orb 3.5s linear infinite}
+@keyframes orb{0%{top:-16px;left:0;transform:scaleX(-1)}25%{top:-16px;left:calc(100% - 32px);transform:scaleX(-1) rotate(90deg)}50%{top:calc(100% - 20px);left:calc(100% - 32px);transform:scaleX(1)}75%{top:calc(100% - 20px);left:0;transform:scaleX(1) rotate(90deg)}100%{top:-16px;left:0;transform:scaleX(-1)}}
+.top{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.4);padding:4px 8px;border-radius:12px;margin-bottom:5px;font-size:12px}
+.btn{border:0;padding:4px 8px;border-radius:6px;font-weight:700;color:#fff;cursor:pointer;font-size:11px}
+.jp{background:linear-gradient(90deg,#991b1b,#d97706,#991b1b);border:2px solid #fde047;border-radius:8px;padding:3px;margin-bottom:5px}
+.plate{width:94px;height:94px;margin:0 auto 4px;border-radius:50%;background:#1e293b;border:4px solid #f1c40f;display:flex;justify-content:center;align-items:center}
+#cd{font-size:32px;font-weight:900;color:#4ade80}#cd.lk{color:#f87171}
+.ds{display:none;gap:4px}.die{width:28px;height:28px;background:#fff;color:#000;border-radius:5px;font-size:20px;display:flex;justify-content:center;align-items:center}.red{color:#dc2626}
+.msg{color:#fde047;font-size:11px;min-height:15px;margin:3px 0;font-weight:700}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.door{background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:5px;cursor:pointer}
+.door h2{margin:0;font-size:18px}.t{color:#f87171}.x{color:#60a5fa}
+.ci{display:flex;justify-content:space-between;font-size:10px;color:#94a3b8}
+.pot{font-size:12px;font-weight:800;margin:2px 0}.bv{background:#0f172a;color:#f1c40f;padding:2px;border-radius:4px;font-weight:700;font-size:11px}
+.win{border-color:#f1c40f;box-shadow:0 0 12px #f1c40f}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:5px}
+.chip{aspect-ratio:1;border-radius:50%;border:2px dashed #fff;font-size:10px;font-weight:700;display:flex;justify-content:center;align-items:center;cursor:pointer}
+.chip.act{transform:scale(1.1);border:2px solid #f1c40f}
+.hist{display:flex;justify-content:center;gap:3px;background:rgba(0,0,0,.4);padding:3px;border-radius:10px;min-height:20px;margin-bottom:5px}
+.dot{width:13px;height:13px;border-radius:50%;font-size:8px;font-weight:700;display:flex;justify-content:center;align-items:center}
+.dT{background:#dc2626}.dX{background:#2563eb}.dB{background:#facc15;color:#000}
+.chat{background:rgba(0,0,0,.5);border-radius:8px;padding:4px;text-align:left;font-size:10px}
+.cl{height:48px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;margin-bottom:3px}
+.ci2{display:flex;gap:3px}.ci2 input{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:2px 5px;border-radius:5px;font-size:10px}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);justify-content:center;align-items:center;z-index:30}
+.min{background:#1e293b;padding:10px;border-radius:10px;border:2px solid #f1c40f;width:240px;text-align:center}
+.min input{width:100%;padding:4px;margin:4px 0;text-align:center;font-size:12px;border-radius:5px;border:0;font-weight:700}
+</style>
+</head>
+<body>
+<div class="box" id="box">
+  <div class="drg" id="drg">🐉</div>
+  <div class="top"><span>Phiên <b id="sid">#1</b></span><span style="color:#f1c40f;font-weight:700">💰 <span id="bal">1,000,000</span></span><button class="btn" style="background:#22c55e" onclick="$('mod').style.display='flex'">+Nạp</button></div>
+  <div class="jp"><small style="font-size:9px;color:#fef08a;display:block">🔥 HŨ JACKPOT 🔥</small><b id="jpV" style="font-size:16px">50,000,000</b></div>
+  <div class="plate"><div id="cd">30</div><div class="ds" id="ds"><div class="die" id="d1">⚀</div><div class="die" id="d2">⚀</div><div class="die" id="d3">⚀</div></div></div>
+  <div id="st" style="font-size:10px;color:#cbd5e1">ĐANG NHẬN CƯỢC</div>
+  <div class="msg" id="msg">Chọn chip và đặt cược</div>
+  <div class="doors">
+    <div class="door" id="bTAI" onclick="bet('TAI')"><h2 class="t">TÀI</h2><div class="ci"><span>👤<b id="uTAI">0</b></span><span>11-17</span></div><div class="pot" id="pTAI">0</div><div class="bv">Cược: <span id="vTAI">0</span></div></div>
+    <div class="door" id="bXIU" onclick="bet('XIU')"><h2 class="x">XỈU</h2><div class="ci"><span>👤<b id="uXIU">0</b></span><span>4-10</span></div><div class="pot" id="pXIU">0</div><div class="bv">Cược: <span id="vXIU">0</span></div></div>
+  </div>
+  <div class="chips">
+    <div class="chip act" style="background:#0d9488" onclick="setC(5000,this)">5K</div><div class="chip" style="background:#2563eb" onclick="setC(20000,this)">20K</div><div class="chip" style="background:#7c3aed" onclick="setC(50000,this)">50K</div>
+    <div class="chip" style="background:#ea580c" onclick="setC(200000,this)">200K</div><div class="chip" style="background:#dc2626" onclick="setC(500000,this)">500K</div><div class="chip" style="background:#ca8a04;color:#000" onclick="setC(5000000,this)">5M</div>
+  </div>
+  <div class="hist" id="hist"></div>
+  <div class="chat"><div class="cl" id="cl"></div><div class="ci2"><input id="cm" placeholder="Chat..." onkeydown="if(event.key==='Enter')snd()"><button class="btn" style="background:#2563eb" onclick="snd()">Gửi</button></div></div>
+</div>
+<div class="mod" id="mod"><div class="min"><h4 style="margin:0;color:#f1c40f">NẠP XU</h4><input type="number" id="inp" value="1000000"><button class="btn" style="background:#22c55e" onclick="nap()">Nạp</button> <button class="btn" style="background:#64748b" onclick="$('mod').style.display='none'">Đóng</button></div></div>
+<script>
+let bal=1000000,jp=50000000,chip=5000,b={TAI:0,XIU:0},bb={TAI:0,XIU:0},bu={TAI:0,XIU:0},sid=1,t=30,lk=0,his=[];
+const fc=['⚀','⚁','⚂','⚃','⚄','⚅'],cv=[5000,20000,50000,200000,500000,5000000],f=n=>Math.floor(n).toLocaleString('en-US'),$=id=>document.getElementById(id);
+const nm=['Minh99','TuấnPro','HùngVip','LanAnh','HoàngDZ','ĐạiGia','LongRồng','ThảoMy'],ct=['All in Tài!','Cầu bệt Xỉu rồi','Hũ to sắp nổ','Theo Tài 5M','Xỉu đẹp quá','Đừng bẻ cầu','Vừa húp 10M haha'];
+function sync(){localStorage.setItem('tx_live',JSON.stringify({sid,t,bal,jp,b}))}
+window.addEventListener('storage',e=>{if(e.key==='tx_set_jp'&&e.newValue){jp=Math.max(0,+e.newValue);localStorage.removeItem('tx_set_jp');ui();$('msg').innerText='🔥 Hũ mới: '+f(jp)}});
+function addC(u,tx,c='#38bdf8'){let l=$('cl');l.innerHTML+=`<div><b style="color:${c}">${u}:</b> ${tx}</div>`;if(l.children.length>15)l.firstChild.remove();l.scrollTop=l.scrollHeight}
+function snd(){let v=$('cm').value.trim();if(v){addC('Bạn',v,'#facc15');$('cm').value=''}}
+function ui(){$('bal').innerText=f(bal);$('jpV').innerText=f(jp);$('vTAI').innerText=f(b.TAI);$('vXIU').innerText=f(b.XIU);$('pTAI').innerText=f(b.TAI+bb.TAI);$('pXIU').innerText=f(b.XIU+bb.XIU);$('uTAI').innerText=bu.TAI+(b.TAI>0?1:0);$('uXIU').innerText=bu.XIU+(b.XIU>0?1:0);sync()}
+function setC(v,el){chip=v;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('act'));el.classList.add('act')}
+function bet(s){if(lk)return $('msg').innerText='⛔ Đã khóa!';if(bal<chip)return $('msg').innerText='⚠️ Thiếu xu!';bal-=chip;b[s]+=chip;jp+=chip*0.02;ui();$('msg').innerText='Cược +'+f(chip)+' '+s}
+function nap(){let v=+$('inp').value;if(v>0){bal+=v;ui();$('msg').innerText='✅ Nạp +'+f(v)}$('mod').style.display='none'}
+setInterval(()=>{if(!lk&&t>5){['TAI','XIU'].forEach(s=>{if(Math.random()>0.25){let u=Math.floor(Math.random()*4)+1;bu[s]+=u;while(u--){let c=cv[Math.floor(Math.random()*6)];bb[s]+=c;jp+=c*0.01}}});if(Math.random()>0.65)addC(nm[Math.floor(Math.random()*nm.length)],ct[Math.floor(Math.random()*ct.length)]);ui()}},500);
+setInterval(()=>{
+  t--;
+  if(t>5){lk=0;$('cd').innerText=t;$('cd').classList.remove('lk');$('st').innerText='ĐANG NHẬN CƯỢC';sync()}
+  else if(t>0){lk=1;$('cd').innerText=t;$('cd').classList.add('lk');$('st').innerText='KHÓA CƯỢC';$('msg').innerText='🔒 Ngừng cược!';sync()}
+  else if(t===0){
+    let raw=localStorage.getItem('tx_rig');localStorage.removeItem('tx_rig');
+    let [r1,r2,r3]=raw?JSON.parse(raw):[1,2,3].map(()=>Math.floor(Math.random()*6)+1);let sum=r1+r2+r3;
+    $('cd').style.display='none';$('ds').style.display='flex';
+    [r1,r2,r3].forEach((v,i)=>{let d=$('d'+(i+1));d.innerText=fc[v-1];d.className='die'+(v===1||v===4?' red':'')});
+    let b6=r1===6&&r2===6&&r3===6,b1=r1===1&&r2===1&&r3===1,res=b6?'TAI':(b1?'XIU':(r1===r2&&r2===r3?'BAO':(sum>=11?'TAI':'XIU')));
+    $('st').innerText=(b6||b1)?'💥 NỔ HŨ '+res+' ('+sum+')':'TỔNG: '+sum+' ('+res+')';
+    let w=res==='TAI'?b.TAI*2:(res==='XIU'?b.XIU*2:0),jw=0;
+    if(res==='TAI')$('bTAI').classList.add('win');if(res==='XIU')$('bXIU').classList.add('win');
+    if(b6||b1){$('box').classList.add('boom');$('drg').classList.add('fly');let ms=b6?b.TAI:b.XIU,ts=b6?b.TAI+bb.TAI:b.XIU+bb.XIU;if(ms>0&&ts>0)jw=Math.floor(jp*(ms/ts));addC('HỆ THỐNG','💥 RỒNG VÀNG NỔ HŨ '+f(jp)+' XU!','#f87171');jp=10000000}
+    if(w+jw>0){bal+=w+jw;$('msg').innerText=jw>0?'🐉 NỔ HŨ! +'+f(w+jw):'🎉 Thắng +'+f(w)}else $('msg').innerText=(b6||b1)?'🐉 HŨ ĐÃ NỔ!':(b.TAI+b.XIU>0?'😢 Thua!':'Về '+res);
+    his.push((b6||b1)?'B':res[0]);if(his.length>12)his.shift();$('hist').innerHTML=his.map(x=>`<div class="dot d${x}">${x}</div>`).join('');ui();
+  }else if(t<=-5){
+    sid++;t=30;lk=0;b={TAI:0,XIU:0};bb={TAI:0,XIU:0};bu={TAI:0,XIU:0};$('sid').innerText='#'+sid;
+    $('box').classList.remove('boom');$('drg').classList.remove('fly');$('ds').style.display='none';$('cd').style.display='block';$('cd').innerText=30;$('cd').classList.remove('lk');
+    $('bTAI').classList.remove('win');$('bXIU').classList.remove('win');$('st').innerText='ĐANG NHẬN CƯỢC';$('msg').innerText='Phiên mới!';ui();
+  }
+},1000);
+</script>
+</body>
+</html>
