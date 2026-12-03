@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sảnh Admin</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{background:#090d16;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:8px}
+.adm{width:100%;max-width:380px;background:#1e293b;border:3px solid #ef4444;border-radius:14px;padding:12px;text-align:center}
+.card{background:#0f172a;padding:8px;border-radius:10px;margin-bottom:8px;font-size:12px}
+.row{display:flex;justify-content:space-between;margin:3px 0}
+.btn{border:0;padding:7px 9px;border-radius:7px;font-weight:700;color:#fff;cursor:pointer;font-size:11px}
+input,select{padding:6px;border-radius:7px;border:1px solid #475569;background:#0f172a;color:#facc15;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<div class="adm">
+  <h3 style="margin:0 0 8px;color:#f87171">🛡️ SẢNH ADMIN</h3>
+  <div class="card">
+    <div class="row"><span>Phiên: <b id="sid">#1</b></span><span>Giây: <b id="tm" style="color:#4ade80">30s</b></span></div>
+    <div class="row"><span>Hũ hiện tại:</span><b id="jp" style="color:#facc15">50,000,000</b></div>
+    <div class="row"><span>Ví khách:</span><b id="bal" style="color:#38bdf8">1,000,000</b></div>
+    <hr style="border-color:#334155">
+    <div class="row"><span style="color:#f87171">Khách cược TÀI:</span><b id="uT">0</b></div>
+    <div class="row"><span style="color:#60a5fa">Khách cược XỈU:</span><b id="uX">0</b></div>
+  </div>
+  <div class="card">
+    <div style="color:#cbd5e1;margin-bottom:5px">🔥 TẠO / BƠM HŨ JACKPOT</div>
+    <div style="display:flex;gap:5px"><input type="number" id="jpI" value="100000000" style="flex:1"><button class="btn" style="background:#eab308;color:#000" onclick="setJp()">Cập nhật</button></div>
+  </div>
+  <div class="card">
+    <div style="color:#cbd5e1;margin-bottom:5px">💥 KÍCH NỔ HŨ & XÚC XẮC</div>
+    <p id="st" style="color:#4ade80;margin:3px 0">Tự động ngẫu nhiên</p>
+    <div style="display:flex;gap:5px;margin-bottom:6px">
+      <button class="btn" style="background:#dc2626;flex:1" onclick="rig([6,6,6])">💥 Nổ TÀI</button>
+      <button class="btn" style="background:#2563eb;flex:1" onclick="rig([1,1,1])">💥 Nổ XỈU</button>
+    </div>
+    <div style="display:flex;justify-content:center;gap:5px;margin-bottom:6px">
+      <select id="d1"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      <select id="d2"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      <select id="d3"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      <button class="btn" style="background:#16a34a" onclick="rig([+d1.value,+d2.value,+d3.value])">Ép 3 mặt</button>
+    </div>
+    <button class="btn" style="background:#64748b;width:100%" onclick="clr()">Hủy ép (Về ngẫu nhiên)</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id),f=n=>Math.floor(n).toLocaleString('en-US');
+function rig(a){localStorage.setItem('tx_rig',JSON.stringify(a));$('st').innerText='Đã gửi lệnh: '+a.join('-');$('st').style.color='#facc15'}
+function clr(){localStorage.removeItem('tx_rig');$('st').innerText='Tự động ngẫu nhiên';$('st').style.color='#4ade80'}
+function setJp(){localStorage.setItem('tx_set_jp',Math.max(0,+$('jpI').value||0));alert('Đã cập nhật Hũ!')}
+setInterval(()=>{
+  let d=JSON.parse(localStorage.getItem('tx_live')||'null');
+  if(d){$('sid').innerText='#'+d.sid;$('tm').innerText=(d.t>0?d.t+'s':'Mở bát');$('jp').innerText=f(d.jp);$('bal').innerText=f(d.bal);$('uT').innerText=f(d.b.TAI);$('uX').innerText=f(d.b.XIU)}
+  if(!localStorage.getItem('tx_rig')){$('st').innerText='Tự động ngẫu nhiên';$('st').style.color='#4ade80'}
+},500);
+</script>
+</body>
+</html>
